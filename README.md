@@ -6,6 +6,12 @@ A balance patch changes Blink from 5 tiles to 8. Which translations still say 5?
 
 Version 1.1 also checks signed numbers, percentages and common rich-text tags. The new number and markup flags are advisory and do not change CLI exit codes on their own. Review localized separators, ranges, units and intentional changes manually.
 
+## Check a single Godot CSV
+
+[Try the free Godot checker](https://stringdelta-review.velvetyflare32.chatgpt.site/godot/?via=github) if you only have one version. Compare the [broken example](https://stringdelta-review.velvetyflare32.chatgpt.site/godot/broken.csv) with the [fixed example](https://stringdelta-review.velvetyflare32.chatgpt.site/godot/fixed.csv). The Spanish potion still heals 8 instead of 12, the coin counter lost its %d and PLAY has no label.
+
+Use a simple UTF-8 CSV without BOM, one unique key per row and a header like `key,en,es`. Context and plural rows are outside the scope of this checker. Check the result in your game.
+
 ## Try it offline
 
 Download this repository as a ZIP, extract it and open **index.html** in desktop Chrome or Edge. Choose **patch-1.csv** as the previous version and **patch-2.csv** as the current version. Replace the built-in eight-row example with both files. Select key, en and zh_CN. No account or upload is needed.
