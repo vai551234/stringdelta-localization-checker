@@ -35,10 +35,25 @@ function indexRows(t,k){
   }
   return m
 }
+const slotPattern=/\{\{[\w.]+\}\}|\$?\{[\w.]+(?::[^{}\r\n]+)?\}|%[\w]+%|%(?:[0-9]+\$)?[-+0#]*\d*(?:\.\d+)?[diufsgxX]/g
 function slots(v){
-  const tokens=v.replace(/%%/g,'').match(/\{\{[\w.]+\}\}|\$?\{[\w.]+(?::[^{}\r\n]+)?\}|%[\w]+%|%(?:[0-9]+\$)?[-+0#]*\d*(?:\.\d+)?[diufsgxX]/g)||[]
+  const tokens=v.replace(/%%/g,'').match(slotPattern)||[]
   const ordered=tokens.filter(x=>/^%[^%]*[diufsgxX]$/.test(x)&&!x.includes('$'))
   return JSON.stringify([ordered,tokens.sort()])
+}
+// Compare multisets so translators may reorder phrases. Keep signs and percentages.
+const richTag=/<\/?(?:b|i|u|s|color|size|sprite|br|link|alpha|mark|font|voffset|sup|sub|nobr)(?=[\s=>/])[^<>\r\n]*>/gi
+function stats(v){
+  const plain=v.normalize('NFKC').replace(/−/g,'-').replace(richTag,' ').replace(/%%/g,'％').replace(slotPattern,' ').replace(/％/g,'%')
+  const parts=plain.match(/[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[ \t]*%)?/g)||[]
+  return parts.map(x=>x.replace(/[ \t]/g,'').replace(/\.\d+/g,d=>{let end=d.length;while(d[end-1]==='0')end--;return end>1?d.slice(0,end):''})).sort()
+}
+function audit(source,target){
+  const flags=[]
+  if(slots(source)!==slots(target))flags.push('token')
+  if(stats(source).join('|')!==stats(target).join('|'))flags.push('number')
+  if((source.match(richTag)||[]).join('')!==(target.match(richTag)||[]).join(''))flags.push('markup')
+  return flags
 }
 function compare(a,b,k,s,t){
   if(new Set([k,s,t]).size!==3)throw Error('Pick three different columns / 请选择三个不同的列')
@@ -50,13 +65,16 @@ function compare(a,b,k,s,t){
     if(!source.trim())flags.push('empty')
     if(!target.trim())flags.push('missing')
     if(p&&before!==source&&target.trim()&&at>=0&&p[at]===target)flags.push('stale')
-    if(target.trim()&&slots(source)!==slots(target))flags.push('token')
+    if(target.trim())flags.push(...audit(source,target))
     if(!p)flags.push('added')
     else if(before!==source&&!flags.includes('stale'))flags.push('changed')
     if(flags.length)list.push({key,before,source,target,flags})
   }
   for(const [key,r] of prev)if(!next.has(key))list.push({key,before:r[ai],source:'',target:'',flags:['removed']})
   return list
+}
+function serialize(rows,sep=',',eol='\r\n',bom=true){
+  return (bom?'\uFEFF':'')+rows.map(row=>row.map(v=>'"'+v.replace(/"/g,'""')+'"').join(sep)).join(eol)+eol
 }
 
 function run(args) {

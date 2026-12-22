@@ -9,7 +9,7 @@ const a='patch-1.csv', b='patch-2.csv'
 assert.deepEqual(check(a,b,'zh_CN',1),[
   {key:'map.harbor',flags:['missing']},
   {key:'loot.coins',flags:['token']},
-  {key:'skill.blink',flags:['stale']}
+  {key:'skill.blink',flags:['stale','number']}
 ])
 assert.deepEqual(check(a,b,'es',0),[{key:'skill.blink',flags:['changed']}])
 assert.deepEqual(check(b,b,'es',0),[])

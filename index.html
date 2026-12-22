@@ -1,9 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compare two game localization CSV or TSV files for stale translations, blank cells and missing placeholders. Free, local, no file uploads.">
+<meta name="description" content="Compare two game localization CSV or TSV files for stale translations, numbers, percentages, rich text and missing placeholders. Free, local, no file uploads.">
 <title>StringDelta • Game localization CSV diff & placeholder checker</title>
 <style>*{box-sizing:border-box}body{background:#f6f7fb;color:#202037;margin:0;font:1rem/1.5 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit;color:inherit;font-size:.9rem;border:none;background:transparent;border-radius:9px;padding:9px 13px;max-width:100%}button,select{cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}button:enabled:hover{background:#ece9fc;color:#4e30c9}.wrap{width:min(1180px,93%);margin:auto}.flex,.logo,.drop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.grow{flex:1}header{background:white;border-bottom:1px solid #e6e6ef}header .wrap{min-height:71px}.logo{gap:9px;font-weight:750;font-size:1.28rem;letter-spacing:-.7px}small,#badge{font-size:.8rem;background:#eeebff;color:#5637cd;padding:3px 9px;border-radius:6px;font-weight:650}#lang,.outline,select,input,.pages button{border:1px solid #dcdde7;background:white}#lang{padding:5px 11px}h1,h2,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.25;letter-spacing:-1.2px}h2{font-size:1.36rem;letter-spacing:-.5px}p{color:#596076;margin-top:7px}.title{margin:34px 0 23px}section{background:white;border:1px solid #e0e2ee;border-radius:16px;box-shadow:0 3px 7px #22245504}.inputs{padding:18px 20px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.drop{background:#fafaff;border:1.5px dashed #b9b9d8;cursor:pointer;padding:16px;min-width:0;text-align:left;flex-wrap:nowrap;border-radius:12px;gap:14px}.drop:hover,.drop.drag{background:#f1efff;border-color:#6745e5}.drop span{min-width:0}.drop b,.drop em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drop svg{width:42px;height:48px;flex:none}.drop b{font-size:1rem}.drop em{font-style:normal;color:#61677e;font-size:.88rem;font-weight:400;margin-top:3px}.drop strong{font-size:.88rem;margin-left:auto;color:#593dd7}.controls{margin-top:17px;gap:24px}.controls label{display:flex;gap:10px;align-items:center;font-size:.9rem;color:#51556b;font-weight:600;min-width:0}.controls select{padding:7px 34px 7px 12px;min-width:100px;color:#27293b;max-width:200px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2352536c' stroke-width='1.6'/%3E%3C/svg%3E") right 10px center no-repeat}.tools{margin:29px 0 16px}.primary,.primary:enabled:hover{background:#6345df;color:white;padding-inline:18px}.primary:enabled:hover{background:#4d30bd}#filters{gap:5px;margin-bottom:13px}#filters button{font-size:.875rem;color:#5c6178;padding:6px 11px}#filters button[aria-pressed=true]{color:white;background:#303049}#filters span{margin-left:7px;opacity:.85}.grid{overflow:hidden}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;min-width:820px}th{background:#fafafe;font-size:.86rem;color:#50566e;font-weight:600}th,td{padding:14px 18px;border-bottom:1px solid #e9ebf2}td{font-size:.95rem;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}th:first-child{width:18%}th:last-child{width:19%}td:first-child{font: .875rem/1.6 Consolas,monospace;color:#474268}td:nth-child(2){color:#70758a}del,ins{color:#a72c46;background:#ffe7ec;border-radius:3px}ins{color:#106747;background:#d7f8e8;text-decoration:none}.pill{display:inline-block;font:600 .82rem/1.65 "Segoe UI",sans-serif;border-radius:6px;padding:1px 8px;background:#efeff5;color:#515774;margin:0 4px 4px 0}.stale{background:#fff0d6;color:#93520a}.token,.missing,.empty{background:#ffe6ed;color:#ad2546}.added{background:#dbf8ed;color:#116949}.changed{background:#eeeaff;color:#6345cd}.pages,footer{color:#62677e;font-size:.88rem;padding:13px 18px}.pages button{padding:5px 10px}footer{padding:23px 0 40px}dialog{border:none;box-shadow:0 18px 64px #23214544;border-radius:18px;max-width:min(93%,580px);padding:28px;color:inherit}dialog::backdrop{background:#19182f66}.close{float:right;font-size:1.45rem;padding:0 10px}dialog p,dialog button.primary{margin-top:16px}#notice{color:#99344d;overflow-wrap:anywhere;margin-top:12px}#notice:empty{display:none}#notice.good{color:#146543}#query{width:220px}
 @media(max-width:840px){.pair{grid-template-columns:1fr;gap:10px}.controls{gap:10px;justify-content:space-between}.controls label{flex-direction:column;align-items:start;gap:3px;flex:1}.controls select{width:100%;min-width:0}.drop{padding:10px}.inputs{padding:12px}.tools .grow{flex-basis:15%}.tools{gap:8px}#query{width:45%;flex-grow:1}header .wrap{gap:6px}header button{padding:6px}.logo{font-size:1.05rem}small{display:none}.title{margin:20px 0 15px}.pages{padding:10px}.scroll{overflow:visible}table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:12px;border-bottom:1px solid #dde0ef}td{padding:4px;border:none}td[data-label]:before{content:attr(data-label);display:block;color:#676e85;font:600 .8rem/1.7 "Segoe UI",sans-serif}td:first-child{color:#5637cd;font-weight:bold}#filters{gap:2px}#filters button{padding:5px 7px}}
+.number{color:#883e05;background:#ffead6}.markup{color:#305499;background:#e3edff}.figures{font:600 .9rem/1.4 Consolas,monospace;color:#883e05}
+dialog:has(.decisions){width:830px;max-width:95%;padding:22px}
+.decisions{max-height:42vh;overflow:auto;margin-top:13px;border-block:1px solid #e1e0ee}
+.decision{padding:13px 4px;overflow-wrap:anywhere;border-bottom:1px solid #e1e0ee}
+.decision label,.langs label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.decision div{white-space:pre-wrap;font-size:.93rem;margin:3px 0 0 25px}
+.decision strong{color:#5637cd}.decision .why{color:#983e20;font-weight:600}
+.decision input,.langs input{accent-color:#5834d1;width:17px;height:17px;flex:none}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.langs label{background:#f5f4ff;border-radius:6px;padding:4px 8px;overflow-wrap:anywhere}
+#info .flex{margin-top:12px;gap:8px}#info .flex button{margin:0}#info p{overflow-wrap:anywhere}
 </style></head><body>
 <header><div class="wrap flex"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6543ea"/><path d="M7 24L16 8H22L13 24Z" fill="white"/><path d="M17 24L23 13L29 24Z" fill="#b5ffc7"/></svg>StringDelta</div><small id="edition"></small><span class="grow"></span><button id="guide"></button><button id="lang"></button></div></header>
 <main class="wrap">
@@ -18,7 +28,7 @@
 <div class="flex" id="filters"></div>
 <section class="grid"><div class="scroll"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div><div class="flex pages"><span id="range"></span><span class="grow"></span><button id="back"></button><button id="next"></button></div></section>
 </div>
-<footer class="flex"><span id="local"></span><span class="grow"></span><span>StringDelta 1.0</span></footer>
+<footer class="flex"><span id="local"></span><span class="grow"></span><span>StringDelta 1.1</span></footer>
 </main>
 <dialog id="dialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="info"></div></dialog>
 <script>'use strict';
@@ -60,10 +70,25 @@ function indexRows(t,k){
   }
   return m
 }
+const slotPattern=/\{\{[\w.]+\}\}|\$?\{[\w.]+(?::[^{}\r\n]+)?\}|%[\w]+%|%(?:[0-9]+\$)?[-+0#]*\d*(?:\.\d+)?[diufsgxX]/g
 function slots(v){
-  const tokens=v.replace(/%%/g,'').match(/\{\{[\w.]+\}\}|\$?\{[\w.]+(?::[^{}\r\n]+)?\}|%[\w]+%|%(?:[0-9]+\$)?[-+0#]*\d*(?:\.\d+)?[diufsgxX]/g)||[]
+  const tokens=v.replace(/%%/g,'').match(slotPattern)||[]
   const ordered=tokens.filter(x=>/^%[^%]*[diufsgxX]$/.test(x)&&!x.includes('$'))
   return JSON.stringify([ordered,tokens.sort()])
+}
+// Compare multisets so translators may reorder phrases. Keep signs and percentages.
+const richTag=/<\/?(?:b|i|u|s|color|size|sprite|br|link|alpha|mark|font|voffset|sup|sub|nobr)(?=[\s=>/])[^<>\r\n]*>/gi
+function stats(v){
+  const plain=v.normalize('NFKC').replace(/−/g,'-').replace(richTag,' ').replace(/%%/g,'％').replace(slotPattern,' ').replace(/％/g,'%')
+  const parts=plain.match(/[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[ \t]*%)?/g)||[]
+  return parts.map(x=>x.replace(/[ \t]/g,'').replace(/\.\d+/g,d=>{let end=d.length;while(d[end-1]==='0')end--;return end>1?d.slice(0,end):''})).sort()
+}
+function audit(source,target){
+  const flags=[]
+  if(slots(source)!==slots(target))flags.push('token')
+  if(stats(source).join('|')!==stats(target).join('|'))flags.push('number')
+  if((source.match(richTag)||[]).join('')!==(target.match(richTag)||[]).join(''))flags.push('markup')
+  return flags
 }
 function compare(a,b,k,s,t){
   if(new Set([k,s,t]).size!==3)throw Error('Pick three different columns / 请选择三个不同的列')
@@ -75,7 +100,7 @@ function compare(a,b,k,s,t){
     if(!source.trim())flags.push('empty')
     if(!target.trim())flags.push('missing')
     if(p&&before!==source&&target.trim()&&at>=0&&p[at]===target)flags.push('stale')
-    if(target.trim()&&slots(source)!==slots(target))flags.push('token')
+    if(target.trim())flags.push(...audit(source,target))
     if(!p)flags.push('added')
     else if(before!==source&&!flags.includes('stale'))flags.push('changed')
     if(flags.length)list.push({key,before,source,target,flags})
@@ -93,7 +118,7 @@ const sampleA='key,en,zh_CN,es\nskill.blink,Blink up to 5 tiles,闪现至 5 格�
 const sampleB='key,en,zh_CN,es\nskill.blink,Blink up to 8 tiles,闪现至 5 格内,Salta hasta 5 casillas\nloot.coins,Found {n} coins,找到金币,Encontraste {n} monedas\nmap.harbor,Old Harbor,,Puerto antiguo\nquest.gate,Unlock the gate,解锁大门,Abre la puerta\nshop.buy,Buy for {cost},花费 {cost} 购买,Compra por {price}\nitem.tea,Restore 20 HP,恢复 12 点生命值,Recupera 20 PV\nui.pause,Pause,暂停,Pausa\nui.resume,Resume,,Continuar'
 let zh=navigator.language.startsWith('zh'),data=[],names=[],demo=true,cols=[],issues=[],filter='all',page=0,revision=0
 const tr=(a,b)=>zh?b:a
-const labels=()=>({all:tr('All findings','全部'),stale:tr('Possibly stale','疑似过期'),missing:tr('Missing','漏译'),token:tr('Placeholders','占位符'),changed:tr('Source edited','原文改动'),added:tr('New key','新增'),removed:tr('Removed','已移除'),empty:tr('No source','空原文')})
+const labels=()=>({all:tr('All findings','全部'),stale:tr('Possibly stale','疑似过期'),missing:tr('Missing','漏译'),number:tr('Numbers','数值'),markup:tr('Rich text','富文本'),token:tr('Placeholders','占位符'),changed:tr('Source edited','原文改动'),added:tr('New key','新增'),removed:tr('Removed','已移除'),empty:tr('No source','空原文')})
 function note(message='',good=false){$('notice').className=good?'good':'';$('notice').textContent=message}
 function reset(){data=[parse(sampleA),parse(sampleB)];names=['demo-v1.csv','demo-v2.csv'];cols=[];demo=true;note();render()}
 function choose(ext,cb){const n=el('input');n.type='file';n.accept=ext;n.onchange=()=>{if(n.files[0])cb(n.files[0])};n.click()}
@@ -108,12 +133,13 @@ async function load(i,f){
   }catch(e){note(tr('File rejected. Existing data retained. ','文件未载入，保留原有数据。')+e.message)}
 }
 function render(){
+  revision++
   document.documentElement.lang=zh?'zh-CN':'en'
   $('edition').textContent=PRO?'Pro':tr('Free','免费版')
   $('lang').textContent=tr('中文','EN')
   $('guide').textContent=tr('How to use','使用说明')
   $('heading').textContent=tr('Localization diff','翻译表版本对比')
-  $('lead').textContent=tr('Find translations left behind when the source text changes.','找出原文改动后仍沿用旧译文的条目，检查漏译和占位符。')
+  $('lead').textContent=tr('Catch outdated stats, missing translations and broken placeholders after a patch.','核对版本改动，定位数值、百分号、富文本标签和占位符差异。')
   $('reset').textContent=tr('Load example','载入示例')
   $('files').replaceChildren()
   ;[tr('Previous version','旧版本'),tr('Current version','新版本')].forEach((label,i)=>{
@@ -182,6 +208,7 @@ function draw(){
     cells[0].textContent=x.key;diff(cells[1],x.before,x.source,'del');diff(cells[2],x.source,x.before,'ins')
     cells[3].textContent=x.target||'—'
     for(const f of x.flags)cells[4].append(el('span',l[f],'pill '+f))
+    if(x.flags.includes('number'))cells[4].append(el('div',(stats(x.source).join(' · ')||'—')+' ≠ '+(stats(x.target).join(' · ')||'—'),'figures'))
     $('rows').append(r)
   }
   $('range').textContent=list.length?(start+1)+'–'+Math.min(list.length,start+30)+' / '+list.length:tr('No matching findings','没有匹配的复核项')
@@ -194,6 +221,7 @@ function dialog(title,...paras){
 $('guide').onclick=()=>dialog(tr('Compare two versions','对比两个版本'),
 tr('Choose the previous and current UTF-8 CSV or TSV. Use one row per key and one column per language. The first file replaces both examples. Limit per file: 8 MiB, 50,000 rows, 200 columns.','载入新旧两份 UTF-8 CSV 或 TSV。每个键一行，每种语言一列。选择首份文件即清空示例。每份上限 8 MiB、5 万行、200 列。'),
 tr('Select a unique key and source shared by both files, then one target. “Possibly stale” means the source changed but the target stayed identical. “Source edited” also includes revisions where a translation changed. A key may have multiple findings.','选择两表共有的唯一键和原文列，再选择一个译文列。原文变化但译文不变会标为疑似过期。原文和译文都变化也会提示复核。一个键可有多个标签。'),
+tr('Numbers compares signed digits, dot decimals and percentages in any order. Rich text compares common tags in order. Review localized separators, ranges, units and intended changes manually.','数值核对带符号数字、小数点和百分比，允许顺序变化。富文本对比常用标签及顺序。千分位、范围、单位和有意改写需人工确认。'),
 tr('Checks common {name}, {0}, {{name}}, %s and %d placeholders. Review manually for escaped, nested or plural formats. No translation or semantic checks. Reload to clear the files.','支持常见的 {name}、{0}、{{name}}、%s 和 %d。转义、嵌套、复数格式请人工复核。本工具不自动翻译，不做语义判断。刷新即清除数据。'))
 $('lang').onclick=()=>{zh=!zh;render()};$('reset').onclick=reset
 $('query').oninput=()=>{page=0;draw()};$('back').onclick=()=>{page--;draw()};$('next').onclick=()=>{page++;draw()}
@@ -223,8 +251,8 @@ function tryWorkflow(){
   }
   field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click()}}
   box.append(title,msg,label,buttons,result)
-  info.append(box,el('p',tr('Free comparison works with your own files. Pro exports review CSVs and merges returned translations into a new copy offline. One purchase per user.','免费版可对比自己的文件。专业版支持离线导出翻译任务 CSV、检测回填冲突和生成新副本。单人一次买断。')))
-  const shop=el('a',tr('View Pro on itch.io · $12 USD','前往 itch.io 购买 · 12 美元'),'primary')
+  info.append(box,el('p',tr('Free comparison works with your own files. Pro exports review CSVs and merges returned translations into a new copy offline. Review conflicts per row, export multi-language reports and keep signed stats as text in Excel.','免费版可对比自己的文件。专业版支持离线导出翻译任务 CSV、逐行处理冲突、导出多语种报告和纯文本 Excel 副本。')))
+  const shop=el('a',tr('View Pro on itch.io','前往 itch.io 购买'),'primary')
   shop.href='https://vai551234.itch.io/stringdelta-pro'
   shop.target='_blank'
   shop.rel='noopener'

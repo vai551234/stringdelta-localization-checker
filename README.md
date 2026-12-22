@@ -4,6 +4,8 @@ A balance patch changes Blink from 5 tiles to 8. Which translations still say 5?
 
 [Try the browser checker](https://stringdelta-review.velvetyflare32.chatgpt.site/) · [Work through the four-row example](https://stringdelta-review.velvetyflare32.chatgpt.site/localization-csv/) · [中文教程](https://stringdelta-review.velvetyflare32.chatgpt.site/zh/)
 
+Version 1.1 also checks signed numbers, percentages and common rich-text tags. The new number and markup flags are advisory and do not change CLI exit codes on their own. Review localized separators, ranges, units and intentional changes manually.
+
 ## Try it offline
 
 Download this repository as a ZIP, extract it and open **index.html** in desktop Chrome or Edge. Choose **patch-1.csv** as the previous version and **patch-2.csv** as the current version. Replace the built-in eight-row example with both files. Select key, en and zh_CN. No account or upload is needed.
